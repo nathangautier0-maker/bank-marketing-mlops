@@ -1,0 +1,45 @@
+# Comparaison des modèles
+
+Recherche par `GridSearchCV` sur le train seulement, validation croisée stratifiée à 3 plis, score PR AUC (`average_precision`).
+
+## PR AUC (CV)
+
+| Modèle | standard | robust | minmax |
+|---|---|---|---|
+| logreg | 0.390 | 0.390 | 0.390 |
+| hgb | 0.430 | 0.430 | 0.430 |
+| rf | 0.417 | 0.417 | 0.417 |
+| knn | 0.337 | 0.317 | 0.351 |
+
+## Meilleur réglage de chaque modèle
+
+| Modèle | Normalisation | Paramètres | PR AUC (CV) |
+|---|---|---|---|
+| hgb | indifférente | `learning_rate=0.05`, `max_depth=None` | 0.430 |
+| rf | indifférente | `max_depth=None`, `min_samples_leaf=5` | 0.417 |
+| logreg | indifférente au millième | `C=1.0` | 0.390 |
+| knn | minmax | `n_neighbors=100` | 0.351 |
+
+Le meilleur modèle en validation croisée est `hgb`.
+
+## Questions
+
+### 1. Quel modèle la normalisation ne change-t-elle pas ? Lequel change-t-elle le plus ?
+
+`hgb` donne les mêmes scores avec les trois normalisations pour chaque réglage. `rf` est lui aussi quasiment inchangé. Ces arbres découpent les données, avec la normalisation qui déplace les valeurs et les seuils mais conserve l'ordre des clients.
+
+`knn` passe de 0.317 (robust) à 0.351 (minmax). Il compare des distances, donc une colonne à grande échelle pèse davantage dans le choix des voisins.
+
+`logreg` apprend des poids avec son meilleur score qui reste à 0.390. De petits écarts apparaissent aux faibles valeurs de `C` (0.368 à 0.373 pour 0.01, 0.386 à 0.388 pour 0.1), car l'échelle agit sur la pénalisation. 
+
+### 2. Pourquoi knn est-il le moins bon avec RobustScaler ?
+
+`RobustScaler` soustrait la médiane et divise par l'écart interquartile. Pour `pdays`, au moins 75 % des valeurs valent -1 donc l'écart interquartile est nul. scikit-learn divise alors par 1, et la colonne n'est donc pas réduite. Ses valeurs qui atteignent plusieurs centaines dominent alors les distances face aux colonnes proches de 0 à 1. 
+
+### 3. En standard, le meilleur k de knn est 100, le bord de la grille. Que faire ?
+
+Le meilleur k est peut-être au-delà. Il faut élargir la grille puis relancer la recherche sur le train. On continue jusqu'à ce que le meilleur k soit à l'intérieur de la grille ou que le gain devienne négligeable.
+
+### 4. Pourquoi chercher sur le train seulement, jamais sur la validation ni le test ?
+
+On cherche seulement sur le train car La validation croisée découpe le train pour comparer les réglages. La validation reste disponible pour les choix suivants, et le test pour estimer une seule fois la performance finale sur des données jamais utilisées.

@@ -1,6 +1,7 @@
 """Jeu de features : le MÊME code pour l'entraînement et pour la prédiction.
 Usage : uv run python -m mlops_projet.features.build
 """
+
 from pathlib import Path
 
 import pandas as pd
