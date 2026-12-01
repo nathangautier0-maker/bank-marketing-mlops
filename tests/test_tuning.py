@@ -7,9 +7,7 @@ from mlops_projet.models.tuning import GRILLES, rechercher
 @pytest.mark.parametrize("model", MODELES)
 def test_noms_de_la_grille(model):
     # set_params lève une erreur si un nom de paramètre est faux
-    build_pipeline(model).set_params(
-        **{nom: valeurs[0] for nom, valeurs in GRILLES[model].items()}
-    )
+    build_pipeline(model).set_params(**{nom: valeurs[0] for nom, valeurs in GRILLES[model].items()})
 
 
 def test_rechercher(jeu):
