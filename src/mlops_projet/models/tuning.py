@@ -1,16 +1,15 @@
 import argparse
 
 from sklearn.model_selection import GridSearchCV, StratifiedKFold
+
 from mlops_projet.data.split import charger_et_decouper
 from mlops_projet.models.pipeline import MODELES, SCALERS, build_pipeline
 
-# dictionnaire 
+# dictionnaire
 GRILLES = {
     "logreg": {"modele__C": [0.01, 0.1, 1.0]},
-    "hgb": {"modele__learning_rate": [0.05, 0.1],
-            "modele__max_depth": [3, None]},
-    "rf": {"modele__max_depth": [10, None],
-           "modele__min_samples_leaf": [1, 5]},
+    "hgb": {"modele__learning_rate": [0.05, 0.1], "modele__max_depth": [3, None]},
+    "rf": {"modele__max_depth": [10, None], "modele__min_samples_leaf": [1, 5]},
     "knn": {"modele__n_neighbors": [25, 50, 100]},
 }
 
