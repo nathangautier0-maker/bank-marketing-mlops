@@ -38,7 +38,7 @@ def main():
     recherche = rechercher(args.model, args.scaler, X_train, y_train)
 
     resultats = recherche.cv_results_
-    for params, score in zip(resultats["params"], resultats["mean_test_score"]):
+    for params, score in zip(resultats["params"], resultats["mean_test_score"], strict=True):
         print(f"{params} : {score:.3f}")
     print(f"Meilleurs paramètres : {recherche.best_params_}")
     print(f"PR AUC (CV) = {recherche.best_score_:.3f}")
