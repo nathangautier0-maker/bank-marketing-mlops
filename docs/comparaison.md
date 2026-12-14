@@ -43,3 +43,19 @@ Le meilleur k est peut-être au-delà. Il faut élargir la grille puis relancer 
 ### 4. Pourquoi chercher sur le train seulement, jamais sur la validation ni le test ?
 
 On cherche seulement sur le train car La validation croisée découpe le train pour comparer les réglages. La validation reste disponible pour les choix suivants, et le test pour estimer une seule fois la performance finale sur des données jamais utilisées.
+
+
+## Choix du meilleur modèle (MLflow)
+
+| Modèle | seuil | cout_val |
+|---|---|---|
+| hgb | 0.10 | 28 800 € |
+| rf | 0.15 | 29 655 € |
+| logreg | 0.10 | 32 165 € |
+| knn | 0.10 | 32 290 € |
+
+**1. Quel modèle choisissez-vous, et pourquoi ?**
+Nous choisissons hgb, car il a le coût métier le plus bas sur la validation (28 800 €), soit 855 € de moins que rf, le deuxième.
+
+**2. Pourquoi choisir sur cout_val et pas sur cout_test ?**
+La validation sert à choisir le modèle et le seuil. Le test sert seulement à annoncer la performance finale : si on choisissait dessus, le résultat annoncé serait trop optimiste.
