@@ -59,3 +59,13 @@ Nous choisissons hgb, car il a le coût métier le plus bas sur la validation (2
 
 **2. Pourquoi choisir sur cout_val et pas sur cout_test ?**
 La validation sert à choisir le modèle et le seuil. Le test sert seulement à annoncer la performance finale : si on choisissait dessus, le résultat annoncé serait trop optimiste.
+
+## Le registre de modèles
+
+**1. Pourquoi l'API de la séance 5 chargera-t-elle @champion et non la version 2 ?**
+
+@champion est une étiquette qu'on peut déplacer. On change l'alias avec promote.py quand un meilleur modèle arrive et l'API prend ce nouveau modèle sans modification de code ni redéploiement. 
+
+**2. Pourquoi le challenger doit-il être un autre type de modèle ?**
+
+Le challenger est une solution de secours. Si le champion pose problème (bugs...), un challenger du même type aurait le même défaut alors qu'un modèle d'une autre famille a des faiblesses différentes. 
