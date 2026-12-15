@@ -1,6 +1,7 @@
 """Choisit le champion et le challenger parmi les modèles inscrits au registre."""
 import mlflow
 from mlflow import MlflowClient
+
 from mlops_projet.models.train import MODEL_NAME
 
 
